@@ -1,1 +1,5 @@
-DATABASE_URL
+POSTGRES_DB=computerpart
+POSTGRES_USER=computerpart
+POSTGRES_PASSWORD=super_secret_password
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
