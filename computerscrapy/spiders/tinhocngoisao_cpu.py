@@ -1,6 +1,5 @@
-from urllib import response
-
 import scrapy
+from backend.app.constants import StoreName
 
 
 class TinhocNgoiSaoCPUSpider(scrapy.Spider):
@@ -10,6 +9,7 @@ class TinhocNgoiSaoCPUSpider(scrapy.Spider):
     collection = "cpu-bo-vi-xu-ly"
     page = 1
     limit = 250
+    store = StoreName.TINHOCNGOISAO
 
     async def start(self):
         url = (
@@ -39,6 +39,7 @@ class TinhocNgoiSaoCPUSpider(scrapy.Spider):
             yield {
                 "id": product["id"],
                 "title": product["title"],
+                "store": self.store,
                 "vendor": product.get("vendor"),
                 "product_type": product.get("product_type"),
                 "handle": product["handle"],

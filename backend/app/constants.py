@@ -1,0 +1,2 @@
+class StoreName:
+    TINHOCNGOISAO = "TinhocNgoiSao"
