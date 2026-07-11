@@ -1,5 +1,4 @@
 services:
-
   postgres:
     image: postgres:17
     container_name: computerpart-postgres
@@ -37,11 +36,36 @@ services:
         condition: service_healthy
 
     volumes:
-      - ./backend:/app
+      - backend_data:/app
 
     working_dir: /app
 
-    command: sleep infinity
+    # Ensure the container stays running
+    command: tail -f /dev/null
+
+  computerpartscrapy:
+    build:
+      context: .
+      dockerfile: computerscrapy/Dockerfile
+
+    env_file:
+      - .env
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_started
+
+    volumes:
+      - computerpartscrapy_data:/app
+
+    working_dir: /app
+
+    # Ensure the container stays running
+    command: tail -f /dev/null
 
 volumes:
   postgres_data:
+  backend_data:
+  computerpartscrapy_data:
