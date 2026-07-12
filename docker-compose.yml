@@ -58,7 +58,7 @@ services:
         condition: service_started
 
     volumes:
-      - computerpartscrapy_data:/app
+      - computerpartscrapy_dev:/app
 
     working_dir: /app
 
@@ -68,4 +68,4 @@ services:
 volumes:
   postgres_data:
   backend_data:
-  computerpartscrapy_data:
+  computerpartscrapy_dev:

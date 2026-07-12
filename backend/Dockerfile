@@ -11,3 +11,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+
+WORKDIR /app/backend
+
+CMD ["sh", "-c", "alembic upgrade head"]

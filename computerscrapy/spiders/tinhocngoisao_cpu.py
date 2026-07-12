@@ -10,6 +10,7 @@ class TinhocNgoiSaoCPUSpider(scrapy.Spider):
     page = 1
     limit = 250
     store = StoreName.TINHOCNGOISAO
+    website = "https://tinhocngoisao.com"
 
     async def start(self):
         url = (
@@ -57,6 +58,7 @@ class TinhocNgoiSaoCPUSpider(scrapy.Spider):
                 "image": image.get("src"),
                 "updated_at": product.get("updated_at"),
                 "published_at": product.get("published_at"),
+                "website": self.website,
             }
 
         # Next page
